@@ -1,0 +1,42 @@
+const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
+
+
+module.exports = {
+  devtool: false,
+  entry: {
+    main: "./src/index.js",
+  },
+
+  module: {
+    rules: [
+
+      { test: /\.html$/i, use: ['underscore-template-loader'] },
+
+      {
+        test: /\.(png|jpe?g|gif|svg|ico)$/i,
+        loader: 'file-loader',
+        options: {
+          publicPath: 'assets/img',
+          outputPath: 'assets/img',
+          name: '[name].[ext]'
+        },
+      },
+
+    ]
+  },
+
+  plugins: [new HtmlWebpackPlugin({
+    title: 'English For Kids',
+    template: './src/views/template.html'
+
+  }),
+  new CopyPlugin({
+    patterns: [
+      { from: "src/assets", to: "assets" }
+    ],
+  }),
+  ]
+
+};
